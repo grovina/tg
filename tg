@@ -1391,14 +1391,18 @@ def _fmt_line(ctx, r, watched, topics_cache):
     if r.get("reply_to"):
         name += " " + _reply_tag(ctx, r["reply_to"])
     txt = r.get("text")
-    if txt:
-        return "MSG %s%s: %s" % (prefix, name, txt.replace("\n", " / "))
     med = r.get("media")
     if med:
         kind = med.get("type", "media")
         tail = " — transcribing…" if kind in _WATCH_TRANSCRIBE else " [media saved]"
-        return "MSG %s%s: %s %s%s%s" % (prefix, name, _ICON.get(kind, "📦"),
-                                        kind, _dur(med.get("duration")), tail)
+        mline = "%s %s%s%s" % (_ICON.get(kind, "📦"), kind, _dur(med.get("duration")), tail)
+        # A caption rides the media: keep the marker on the same line, or a
+        # captioned photo reads as plain text and the reader answers the wrong thing.
+        if txt:
+            mline += " " + txt.replace("\n", " / ")
+        return "MSG %s%s: %s" % (prefix, name, mline)
+    if txt:
+        return "MSG %s%s: %s" % (prefix, name, txt.replace("\n", " / "))
     rk = r.get("raw_keys")
     if rk:
         return "MSG %s%s: (no text/media — telegram fields: %s)" % (prefix, name, ", ".join(rk))
