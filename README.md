@@ -132,7 +132,7 @@ tg watch                         doctor + watchdog + follow history.jsonl → Mo
 tg send <to> <text|--file F>     [--topic name|--topic-id N] [--html] [--dry-run]
 tg reply <ref> <text|--file F>   answer IN the originating chat (resolved from the ref) + thread it [--html]
 tg sendvoice <to> <text>         ElevenLabs TTS → opus → voice note
-tg senddoc <to> <path>           file attachment   [--caption] [--topic …]
+tg senddoc <to> <path>           file attachment   [--caption] [--html] [--topic …]
 tg sendphoto <to> <path>         inline image      [--caption] [--html] [--topic …]
 tg sendpoll <q> <opt…> --to X    poll, 2-10 options [--quiz N] [--multi] [--public] [--topic …]
 tg pollstatus [ref]              who voted each option + which options nobody picked [--poll-id ID] (needs --public)

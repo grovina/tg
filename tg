@@ -51,7 +51,7 @@ Commands:
   show <ref>                 the full stored record of a message (text, media, transcript,
                              and the message it replies to)
   sendvoice <to> <text>      ElevenLabs TTS -> opus -> sendVoice
-  senddoc <to> <path>        sendDocument — file attachment (+ --caption --topic …)
+  senddoc <to> <path>        sendDocument — file attachment (+ --caption --html --topic …)
   sendphoto <to> <path>      sendPhoto — inline image    (+ --caption --html --topic …)
   sendpoll <q> <opt…>        sendPoll — question + 2-10 options (--quiz N --multi --public --topic …; target via --to)
   polls [--days N]           every poll we sent lately + its tally (incl. the ones nobody voted on)
@@ -1643,6 +1643,8 @@ def cmd_senddoc(ctx, a):
     fields = {"chat_id": to}
     if a.caption:
         fields["caption"] = a.caption
+        if a.html:
+            fields["parse_mode"] = "HTML"
     if thread:
         fields["message_thread_id"] = thread
     with open(a.path, "rb") as f:
@@ -2461,7 +2463,8 @@ def build_parser():
     s = sub.add_parser("sendvoice"); add_target(s); s.add_argument("text")
 
     s = sub.add_parser("senddoc"); add_target(s); s.add_argument("path")
-    s.add_argument("--caption"); s.add_argument("--topic"); s.add_argument("--topic-id", dest="topic_id")
+    s.add_argument("--caption"); s.add_argument("--html", action="store_true")
+    s.add_argument("--topic"); s.add_argument("--topic-id", dest="topic_id")
 
     s = sub.add_parser("sendphoto"); add_target(s); s.add_argument("path")
     s.add_argument("--caption"); s.add_argument("--html", action="store_true")
